@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: mp-esp32-backend
+    env: node
+    plan: free
+    buildCommand: "npm install"
+    startCommand: "npm start"
+    autoDeploy: true
+    envVars:
+      - key: MP_ACCESS_TOKEN
+        sync: false
+      - key: BASE_URL
+        sync: false
+      - key: MQTT_URL
+        value: "mqtt://broker.emqx.io"
+      - key: MQTT_USERNAME
+        sync: false
+      - key: MQTT_PASSWORD
+        sync: false
+      - key: MQTT_TOPIC_PREFIX
+        value: "devices"
+      - key: PORT
+        value: "3000"
